@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pediatric Nursing Flashcards - Chapter 7: Health Promotion of the Newborn and Family</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #fff0f5 0%, #f5f0ff 100%);
+            min-height: 100vh;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            height: 96vh;
+            background: #fffafd;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(186, 104, 200, 0.15);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 3px solid #ba68c8;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #8e24aa, #ba68c8);
+            color: white;
+            padding: 12px 15px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><path d="M50,20 Q70,30 80,50 Q70,70 50,80 Q30,70 20,50 Q30,30 50,20 Z" fill="white"/><circle cx="50" cy="50" r="15" fill="white"/><polygon points="50,20 60,40 50,50 40,40" fill="white"/><path d="M45,35 L55,35 L55,45 L45,45 Z" fill="white"/></svg>');
+            background-size: 80px 80px;
+        }
+        
+        .header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 4px;
+            position: relative;
+            color: #f3e5f5;
+            line-height: 1.2;
+        }
+        
+        .header .subtitle {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            position: relative;
+            color: #e1bee7;
+            margin-bottom: 8px;
+        }
+        
+        .progress {
+            background: #8e24aa;
+            height: 6px;
+            width: 100%;
+            flex-shrink: 0;
+            border-radius: 0 0 5px 5px;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, #ce93d8, #ba68c8);
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s ease;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .section-nav {
+            display: flex;
+            gap: 6px;
+            padding: 8px 10px;
+            background: linear-gradient(135deg, #6a1b9a, #8e24aa);
+            border-bottom: 1px solid #ce93d8;
+            flex-shrink: 0;
+            overflow-x: auto;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .section-btn {
+            padding: 5px 10px;
+            border: 2px solid #ce93d8;
+            background: rgba(255, 255, 255, 0.95);
+            color: #6a1b9a;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            flex-shrink: 0;
+            min-width: 120px;
+            text-align: center;
+        }
+        
+        .section-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(206, 147, 216, 0.4);
+        }
+        
+        .section-btn.active {
+            background: linear-gradient(135deg, #ce93d8, #ba68c8);
+            color: white;
+            border-color: #8e24aa;
+            box-shadow: 0 6px 12px rgba(206, 147, 216, 0.5);
+        }
+        
+        .flashcard {
+            padding: 12px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #fffafd;
+            overflow: hidden;
+            min-height: 0;
+        }
+        
+        .question-container {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            margin-bottom: 8px;
+            background: white;
+            padding: 12px;
+            border-radius: 10px;
+            border-left: 6px solid #ce93d8;
+            box-shadow: 0 4px 8px rgba(186, 104, 200, 0.1);
+            flex-shrink: 0;
+        }
+        
+        .question-icon {
+            background: linear-gradient(135deg, #8e24aa, #ce93d8);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: bold;
+            flex-shrink: 0;
+            box-shadow: 0 4px 8px rgba(142, 36, 170, 0.4);
+        }
+        
+        .question {
+            font-size: 0.9rem;
+            line-height: 1.4;
+            color: #4a148c;
+            flex-grow: 1;
+            font-weight: 500;
+            overflow-wrap: break-word;
+            hyphens: auto;
+        }
+        
+        .multiple-select-indicator {
+            background: #ad1457;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            margin-left: 6px;
+            white-space: nowrap;
+            box-shadow: 0 3px 6px rgba(173, 20, 87, 0.3);
+            flex-shrink: 0;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 8px;
+            flex: 1;
+            overflow: hidden;
+            min-height: 0;
+        }
+        
+        .option {
+            padding: 8px 10px;
+            border: 2px solid #e1bee7;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.85rem;
+            line-height: 1.3;
+            flex-shrink: 0;
+            min-height: 45px;
+        }
+        
+        .option:hover {
+            background: #f3e5f5;
+            border-color: #ce93d8;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(206, 147, 216, 0.2);
+        }
+        
+        .option-letter {
+            background: #e1bee7;
+            color: #6a1b9a;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+            border: 2px solid #ce93d8;
+        }
+        
+        /* CORRECT - ALWAYS GREEN */
+        .option.correct {
+            background: #c8e6c9;
+            border-color: #388e3c;
+            color: #1b5e20;
+        }
+        
+        .option.correct .option-letter {
+            background: #388e3c;
+            color: white;
+            border-color: #388e3c;
+        }
+        
+        /* INCORRECT - ALWAYS RED */
+        .option.incorrect {
+            background: #ffcdd2;
+            border-color: #d32f2f;
+            color: #b71c1c;
+        }
+        
+        .option.incorrect .option-letter {
+            background: #d32f2f;
+            color: white;
+            border-color: #d32f2f;
+        }
+        
+        .option.selected {
+            background: #f3e5f5;
+            border-color: #ce93d8;
+            color: #6a1b9a;
+        }
+        
+        .option.selected .option-letter {
+            background: #ce93d8;
+            color: white;
+            border-color: #ba68c8;
+        }
+        
+        .feedback {
+            padding: 8px 10px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+        
+        .feedback.correct {
+            background: #c8e6c9;
+            border: 3px solid #388e3c;
+            color: #1b5e20;
+            display: flex;
+        }
+        
+        .feedback.incorrect {
+            background: #ffcdd2;
+            border: 3px solid #d32f2f;
+            color: #b71c1c;
+            display: flex;
+        }
+        
+        .feedback-icon {
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            background: #e1bee7;
+            border-top: 2px solid #ce93d8;
+            flex-shrink: 0;
+            gap: 8px;
+        }
+        
+        .counter {
+            font-weight: bold;
+            color: #6a1b9a;
+            font-size: 0.9rem;
+            background: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            border: 2px solid #ba68c8;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+        
+        .btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #8e24aa, #ce93d8);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(142, 36, 170, 0.4);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #ba68c8, #8e24aa);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(186, 104, 200, 0.4);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, #ffb300, #ff8f00);
+            color: #212529;
+        }
+        
+        .btn-warning:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(255, 179, 0, 0.4);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #ad1457, #880e4f);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(173, 20, 87, 0.4);
+        }
+        
+        .rationale {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            border: 3px solid #ffb300;
+            border-radius: 10px;
+            padding: 10px;
+            margin-top: 8px;
+            display: none;
+            box-shadow: 0 4px 12px rgba(255, 179, 0, 0.2);
+            flex-shrink: 0;
+            overflow: hidden;
+            max-height: 120px;
+        }
+        
+        .rationale.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+        
+        .rationale h4 {
+            color: #ff8f00;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+        }
+        
+        .rationale p {
+            color: #856404;
+            line-height: 1.4;
+            font-size: 0.8rem;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .stats {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            margin-top: 4px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+        
+        .stat {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 8px;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            white-space: nowrap;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .cancel-selection {
+            background: linear-gradient(135deg, #ad1457, #880e4f);
+            color: white;
+            margin: 0 auto 8px auto;
+            display: none;
+            box-shadow: 0 4px 10px rgba(173, 20, 87, 0.3);
+            flex-shrink: 0;
+        }
+        
+        .cancel-selection:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(173, 20, 87, 0.4);
+        }
+        
+        .cancel-selection.show {
+            display: flex;
+        }
+        
+        .multiple-select-instructions {
+            text-align: center;
+            color: #ad1457;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.8rem;
+            background: #fff3cd;
+            padding: 6px;
+            border-radius: 8px;
+            border: 2px solid #ffeaa7;
+            flex-shrink: 0;
+        }
+        
+        .matching-container {
+            background: linear-gradient(135deg, #fffafd, #f3e5f5);
+            border-radius: 8px;
+            padding: 10px;
+            border: 2px solid #e1bee7;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            min-height: 0;
+        }
+        
+        .matching-question {
+            font-size: 0.85rem;
+            color: #4a148c;
+            font-weight: 500;
+            margin-bottom: 10px;
+            padding: 8px;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #e1bee7;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            max-height: 3em;
+            flex-shrink: 0;
+        }
+        
+        .matching-options {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 5px;
+            overflow: hidden;
+            padding: 2px;
+            min-height: 0;
+        }
+        
+        .matching-option {
+            padding: 8px;
+            border: 2px dashed #ce93d8;
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #ba68c8;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 40px;
+            overflow: hidden;
+            line-height: 1.2;
+        }
+        
+        .matching-option:hover {
+            background: #f3e5f5;
+            border-style: solid;
+            border-color: #ba68c8;
+        }
+        
+        .matching-option.correct {
+            background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
+            border-color: #388e3c;
+            border-style: solid;
+            color: #1b5e20;
+        }
+        
+        .matching-option.incorrect {
+            background: linear-gradient(135deg, #ffcdd2, #ef9a9a);
+            border-color: #d32f2f;
+            border-style: solid;
+            color: #b71c1c;
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1) !important;
+        }
+        
+        /* Remove all scrollbars */
+        .options,
+        .matching-options,
+        .rationale,
+        .container,
+        .flashcard,
+        body {
+            overflow: hidden !important;
+            -ms-overflow-style: none !important;
+            scrollbar-width: none !important;
+        }
+        
+        .options::-webkit-scrollbar,
+        .matching-options::-webkit-scrollbar,
+        .rationale::-webkit-scrollbar {
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                height: 98vh;
+            }
+            
+            .section-btn {
+                min-width: 100px;
+                font-size: 0.7rem;
+                padding: 4px 8px;
+            }
+            
+            .matching-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .header {
+                padding: 10px 12px;
+            }
+            
+            .header h1 {
+                font-size: 1.2rem;
+            }
+            
+            .navigation {
+                padding: 8px 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 6px;
+            }
+            
+            .counter {
+                order: -1;
+                width: 100%;
+                text-align: center;
+                margin-bottom: 4px;
+                font-size: 0.8rem;
+            }
+            
+            .btn {
+                padding: 6px 10px;
+                font-size: 0.75rem;
+            }
+            
+            .question {
+                font-size: 0.85rem;
+            }
+            
+            .option {
+                font-size: 0.8rem;
+                padding: 6px 8px;
+                min-height: 40px;
+            }
+            
+            .question-icon {
+                width: 35px;
+                height: 35px;
+                font-size: 0.9rem;
+            }
+            
+            .option-letter {
+                width: 22px;
+                height: 22px;
+                font-size: 0.75rem;
+            }
+        }
+        
+        @media (max-height: 700px) {
+            .container {
+                height: 99vh;
+            }
+            
+            .header {
+                padding: 8px 10px;
+            }
+            
+            .header h1 {
+                font-size: 1.1rem;
+            }
+            
+            .header .subtitle {
+                font-size: 0.8rem;
+            }
+            
+            .question-container {
+                padding: 10px;
+                margin-bottom: 6px;
+            }
+            
+            .question {
+                font-size: 0.8rem;
+                line-height: 1.3;
+            }
+            
+            .option {
+                padding: 6px 8px;
+                min-height: 35px;
+                font-size: 0.75rem;
+            }
+            
+            .navigation {
+                padding: 6px 8px;
+            }
+            
+            .rationale {
+                max-height: 80px;
+                padding: 8px;
+            }
+            
+            .feedback {
+                padding: 6px 8px;
+                font-size: 0.75rem;
+            }
+            
+            .option-letter {
+                width: 20px;
+                height: 20px;
+                font-size: 0.7rem;
+            }
+            
+            .stats {
+                display: none;
+            }
+        }
+        
+        @media (max-height: 600px) {
+            .question-container {
+                padding: 8px;
+            }
+            
+            .question-icon {
+                width: 30px;
+                height: 30px;
+                font-size: 0.8rem;
+            }
+            
+            .option {
+                min-height: 30px;
+                padding: 4px 6px;
+                font-size: 0.7rem;
+            }
+            
+            .option-letter {
+                width: 18px;
+                height: 18px;
+                font-size: 0.65rem;
+            }
+            
+            .btn {
+                padding: 5px 8px;
+                font-size: 0.7rem;
+            }
+            
+            .rationale {
+                max-height: 60px;
+                padding: 6px;
+            }
+            
+            .rationale p {
+                font-size: 0.7rem;
+                line-height: 1.3;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>👶 Chapter 07: Health Promotion of the Newborn and Family</h1>
+            <div class="subtitle">Newborn Care Theme - Gentle Purple & Soft Pink Colors</div>
+            <div class="stats">
+                <div class="stat">📚 45 Questions</div>
+                <div class="stat">🎯 Immediate Feedback</div>
+                <div class="stat">👶 Newborn Assessment</div>
+                <div class="stat">🤱 Breastfeeding Focus</div>
+            </div>
+        </div>
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        
+        <div class="section-nav">
+            <button class="section-btn active" onclick="setSection('multiple-choice')">Multiple Choice (33)</button>
+            <button class="section-btn" onclick="setSection('multiple-response')">Multiple Response (6)</button>
+            <button class="section-btn" onclick="setSection('matching')">Matching (5)</button>
+            <button class="section-btn" onclick="setSection('calculation')">Calculation (1)</button>
+            <button class="section-btn" onclick="setSection('all')">All Mixed (45)</button>
+        </div>
+        
+        <div class="flashcard">
+            <div class="question-container">
+                <div class="question-icon" id="questionNumber">1</div>
+                <div class="question" id="question"></div>
+                <div class="multiple-select-indicator" id="multipleSelectIndicator" style="display: none;">Multiple Answers</div>
+            </div>
+            
+            <div class="multiple-select-instructions" id="multipleSelectInstructions" style="display: none;">
+                💡 Select ALL correct answers
+            </div>
+            
+            <div class="options" id="options"></div>
+            
+            <div class="matching-container" id="matchingContainer" style="display: none;">
+                <div class="matching-question" id="matchingQuestion"></div>
+                <div class="matching-options" id="matchingOptions"></div>
+            </div>
+            
+            <button class="btn cancel-selection" id="cancelBtn" onclick="cancelSelection()">
+                🔄 Reset
+            </button>
+            
+            <div class="feedback" id="feedback">
+                <div class="feedback-icon" id="feedbackIcon"></div>
+                <div id="feedbackText"></div>
+            </div>
+            <div class="rationale" id="rationale">
+                <h4>💡 Rationale:</h4>
+                <p id="rationaleText"></p>
+            </div>
+        </div>
+        
+        <div class="navigation">
+            <button class="btn btn-secondary" id="prevBtn" onclick="previousCard()">
+                ⬅️ Prev
+            </button>
+            <div class="counter" id="counter">1/33</div>
+            <button class="btn btn-warning" id="submitBtn" onclick="submitAnswer()" style="display: none;">
+                ✅ Submit
+            </button>
+            <button class="btn btn-primary" id="nextBtn" onclick="nextCard()">
+                Next ➡️
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Chapter 7 Data - Health Promotion of the Newborn and Family
+        const sections = {
+            'multiple-choice': [
+                {
+                    question: "What is a function of brown adipose tissue (BAT) in newborns?",
+                    options: [
+                        "Generates heat for distribution to other parts of body",
+                        "Provides ready source of calories in the newborn period",
+                        "Protects newborns from injury during the birth process",
+                        "Insulates the body against lowered environmental temperature"
+                    ],
+                    correct: 0,
+                    rationale: "Brown fat is a unique source of heat for newborns. It has a larger content of mitochondrial cytochromes and a greater capacity for heat production through intensified metabolic activity than does ordinary adipose tissue. Heat generated in brown fat is distributed to other parts of the body by the blood."
+                },
+                {
+                    question: "Which characteristic is representative of a full-term newborn's gastrointestinal tract?",
+                    options: [
+                        "Transit time is diminished.",
+                        "Peristaltic waves are relatively slow.",
+                        "Pancreatic amylase is overproduced.",
+                        "Stomach capacity is very limited."
+                    ],
+                    correct: 3,
+                    rationale: "Newborns require frequent small feedings because their stomach capacity is very limited. A newborn's colon has a relatively small volume and resulting increased bowel movements. Peristaltic waves are rapid. A deficiency of pancreatic lipase limits the absorption of fats."
+                },
+                {
+                    question: "Which term is used to describe a newborn's first stool?",
+                    options: ["Milia", "Milk stool", "Meconium", "Transitional"],
+                    correct: 2,
+                    rationale: "Meconium is composed of amniotic fluid and its constituents, intestinal secretions, shed mucosal cells, and possibly blood. It is a newborn's first stool."
+                },
+                {
+                    question: "In term newborns, the first meconium stool should occur no later than within how many hours after birth?",
+                    options: ["6", "8", "12", "24"],
+                    correct: 3,
+                    rationale: "The first meconium stool should occur within the first 24 hours. It may be delayed up to 7 days in very low-birth-weight newborns."
+                },
+                {
+                    question: "Which is true regarding an infant's kidney function?",
+                    options: [
+                        "Conservation of fluid and electrolytes occurs.",
+                        "Urine has color and odor similar to the urine of adults.",
+                        "The ability to concentrate urine is less than that of adults.",
+                        "Normally, urination does not occur until 24 hours after delivery."
+                    ],
+                    correct: 2,
+                    rationale: "At birth, all structural components are present in the renal system, but there is a functional deficiency in the kidneys' ability to concentrate urine and to cope with conditions of fluid and electrolyte stress such as dehydration or a concentrated solute load."
+                },
+                {
+                    question: "The Apgar score of an infant 5 minutes after birth is 8. Which is the nurse's best interpretation of this?",
+                    options: [
+                        "Resuscitation is likely to be needed.",
+                        "Adjustment to extrauterine life is adequate.",
+                        "Additional scoring in 5 more minutes is needed.",
+                        "Maternal sedation or analgesia contributed to the low score."
+                    ],
+                    correct: 1,
+                    rationale: "The Apgar reflects an infant's status in five areas: heart rate, respiratory effort, muscle tone, reflex irritability, and color. A score of 8 to 10 indicates an absence of difficulty adjusting to extrauterine life."
+                },
+                {
+                    question: "Which statement best represents the first stage or the first period of reactivity in the infant?",
+                    options: [
+                        "Begins when the newborn awakes from a deep sleep",
+                        "Is an excellent time to acquaint the parents with the newborn",
+                        "Ends when the amounts of respiratory mucus have decreased",
+                        "Provides time for the mother to recover from the childbirth process"
+                    ],
+                    correct: 1,
+                    rationale: "During the first period of reactivity, the infant is alert, cries vigorously, may suck his or her fist greedily, and appears interested in the environment. This is an excellent opportunity for mother, father, and infant to see each other."
+                },
+                {
+                    question: "Which statement reflects accurate information about patterns of sleep and wakefulness in the newborn?",
+                    options: [
+                        "States of sleep are independent of environmental stimuli.",
+                        "The quiet alert stage is the best stage for newborn stimulation.",
+                        "Cycles of sleep states are uniform in newborns of the same age.",
+                        "Muscle twitches and irregular breathing are common during deep sleep."
+                    ],
+                    correct: 1,
+                    rationale: "During the quiet alert stage, the newborn's eyes are wide open and bright. The newborn responds to the environment by active body movement and staring at close-range objects."
+                },
+                {
+                    question: "The nurse observes that a new mother avoids making eye contact with her infant. What should the nurse do?",
+                    options: [
+                        "Ask the mother why she won't look at the infant.",
+                        "Examine the infant's eyes for the ability to focus.",
+                        "Assess the mother for other attachment behaviors.",
+                        "Recognize this as a common reaction in new mothers."
+                    ],
+                    correct: 2,
+                    rationale: "Attachment behaviors are thought to indicate the formation of emotional bonds between the newborn and mother. A mother's failure to make eye contact with her infant may indicate difficulties with the formation of emotional bonds."
+                },
+                {
+                    question: "Which should the nurse use when assessing the physical maturity of a newborn?",
+                    options: ["Length", "Apgar score", "Posture at rest", "Chest circumference"],
+                    correct: 2,
+                    rationale: "With the newborn quiet and in a supine position, the degree of flexion in the arms and legs can be used for determination of gestational age."
+                },
+                {
+                    question: "What is the grayish white, cheeselike substance that covers the newborn's skin?",
+                    options: ["Milia", "Meconium", "Amniotic fluid", "Vernix caseosa"],
+                    correct: 3,
+                    rationale: "The vernix caseosa is the grayish white, cheeselike substance that covers a newborn's skin."
+                },
+                {
+                    question: "What is most descriptive of the shape of the anterior fontanel in a newborn?",
+                    options: ["Circle", "Square", "Triangle", "Diamond"],
+                    correct: 3,
+                    rationale: "The anterior fontanel is diamond shaped and measures from barely palpable to 4 to 5 cm."
+                },
+                {
+                    question: "Which term describes irregular areas of deep blue pigmentation seen predominantly in infants of African, Asian, Native American, or Hispanic descent?",
+                    options: ["Acrocyanosis", "Mongolian spots", "Erythema toxicum", "Harlequin color change"],
+                    correct: 1,
+                    rationale: "Mongolian spots are irregular areas of deep blue pigmentation, which are common variations found in newborns of African, Asian, Native American, or Hispanic descent."
+                },
+                {
+                    question: "The nurse should expect the apical heart rate of a stabilized newborn to be in which range?",
+                    options: [
+                        "60 to 80 beats/min",
+                        "80 to 100 beats/min",
+                        "120 to 140 beats/min",
+                        "160 to 180 beats/min"
+                    ],
+                    correct: 2,
+                    rationale: "The pulse rate of the newborn varies with periods of reactivity. Usually the pulse rate is between 120 and 140 beats/min."
+                },
+                {
+                    question: "Which finding in the newborn is considered abnormal?",
+                    options: ["Nystagmus", "Profuse drooling", "Dark green or black stools", "Slight vaginal reddish discharge"],
+                    correct: 1,
+                    rationale: "Profuse drooling and salivation are potential signs of a major abnormality. Newborns with esophageal atresia cannot swallow their oral secretions, resulting in excessive drooling."
+                },
+                {
+                    question: "When doing the first assessment of a male newborn, the nurse notes that the scrotum is large, edematous, and pendulous. What should this be interpreted as?",
+                    options: ["A hydrocele", "An inguinal hernia", "A normal finding", "An absence of testes"],
+                    correct: 2,
+                    rationale: "A large, edematous, and pendulous scrotum in a term newborn, especially in those born in a breech position, is a normal finding."
+                },
+                {
+                    question: "Why are rectal temperatures not recommended in newborns?",
+                    options: [
+                        "They are inaccurate.",
+                        "They do not reflect core body temperature.",
+                        "They can cause perforation of rectal mucosa.",
+                        "They take too long to obtain an accurate reading."
+                    ],
+                    correct: 2,
+                    rationale: "Rectal temperatures are avoided in newborns. If done incorrectly, the insertion of a thermometer into the rectum can cause perforation of the mucosa."
+                },
+                {
+                    question: "Which is the name of the suture separating the parietal bones at the top of a newborn's head?",
+                    options: ["Frontal", "Sagittal", "Coronal", "Occipital"],
+                    correct: 1,
+                    rationale: "The sagittal suture separates the parietal bones at the top of the newborn's head."
+                },
+                {
+                    question: "The nurse observes flaring of nares in a newborn. What should this be interpreted as?",
+                    options: [
+                        "Nasal occlusion",
+                        "Sign of respiratory distress",
+                        "Snuffles of congenital syphilis",
+                        "Appropriate newborn breathing"
+                    ],
+                    correct: 1,
+                    rationale: "Nasal flaring is an indication of respiratory distress."
+                },
+                {
+                    question: "The nurse is assessing the reflexes of a newborn. Stroking the outer sole of the foot assesses which reflex?",
+                    options: ["Grasp", "Perez", "Babinski", "Dance or step"],
+                    correct: 2,
+                    rationale: "Stroking the outer sole of the foot upward from the heel across the ball of the foot causes the big toes to dorsiflex and the other toes to hyperextend. This is the Babinski reflex."
+                },
+                {
+                    question: "Which is most important in the immediate care of the newborn?",
+                    options: [
+                        "Maintain a patent airway.",
+                        "Administer prophylactic eye care.",
+                        "Maintain a stable body temperature.",
+                        "Establish identification of the mother and baby."
+                    ],
+                    correct: 0,
+                    rationale: "Maintaining a patent airway is the primary objective in the care of the newborn. First, the pharynx is cleared with a bulb syringe followed by the nasal passages."
+                },
+                {
+                    question: "What should nursing interventions to maintain a patent airway in a newborn include?",
+                    options: [
+                        "Positioning the newborn supine after feedings.",
+                        "Wrapping the newborn as snugly as possible.",
+                        "Placing the newborn to sleep in the prone (on abdomen) position.",
+                        "Using a bulb syringe to suction as needed, suctioning the nose first and then the pharynx."
+                    ],
+                    correct: 0,
+                    rationale: "Positioning the newborn supine after feedings is recommended by the American Academy of Pediatrics to prevent sudden newborn death syndrome."
+                },
+                {
+                    question: "The nurse quickly dries the newborn after delivery. This is to conserve the newborn's body heat by preventing heat loss through which method?",
+                    options: ["Radiation", "Conduction", "Convection", "Evaporation"],
+                    correct: 3,
+                    rationale: "Evaporation is the loss of heat through moisture. The newborn should be quickly dried of the amniotic fluid."
+                },
+                {
+                    question: "An infant is being discharged at 48 hours of age. The parents ask how the infant should be bathed this first week home. Which is the best recommendation by the nurse?",
+                    options: [
+                        "Bathe the infant daily with mild soap.",
+                        "Bathe the infant daily with an alkaline soap.",
+                        "Bathe the infant two or three times this week with mild soap.",
+                        "Bathe the infant two or three times this week with plain water."
+                    ],
+                    correct: 3,
+                    rationale: "A newborn infant's skin has a pH of approximately 5. This acidic pH has a bacteriostatic effect. The parents should be taught to use only plain warm water for the bath."
+                },
+                {
+                    question: "The stump of the umbilical cord usually drops off in how many days?",
+                    options: ["3 to 6", "10 to 14", "16 to 21", "24 to 28"],
+                    correct: 1,
+                    rationale: "The average umbilical cord separates in 10 to 14 days."
+                },
+                {
+                    question: "The parents of an infant plan to have him circumcised. They ask the nurse about pain associated with this procedure. The nurse's response should be based on which?",
+                    options: [
+                        "That infants experience pain with circumcision",
+                        "That infants are too young for anesthesia or analgesia",
+                        "That infants do not experience pain with circumcision",
+                        "That infants quickly forget about the pain of circumcision"
+                    ],
+                    correct: 0,
+                    rationale: "Circumcision is a surgical procedure. The American Academy of Pediatrics has recommended that procedural analgesia be provided when circumcision is performed."
+                },
+                {
+                    question: "The nurse is teaching a class on breastfeeding to expectant parents. Which is a contraindication for breastfeeding?",
+                    options: ["Mastitis", "Twin births", "Inverted nipples", "Maternal cancer therapy"],
+                    correct: 3,
+                    rationale: "Mothers receiving chemotherapy with antimetabolites and certain antineoplastic drugs should not breastfeed. The drugs are passed to the newborn through the breast milk."
+                },
+                {
+                    question: "Successful breastfeeding is most dependent on which?",
+                    options: [
+                        "Birth weight of newborn",
+                        "Size of mother's breasts",
+                        "Mother's desire to breastfeed",
+                        "Family's socioeconomic level"
+                    ],
+                    correct: 2,
+                    rationale: "The factors that contribute to successful breastfeeding are the mother's desire to breastfeed, satisfaction with breastfeeding, and available support systems."
+                },
+                {
+                    question: "A mother who breastfeeds her 6-week-old infant every 4 hours tells the nurse that he seems hungry all the time. The nurse should recommend which?",
+                    options: ["Newborn cereal", "Supplemental formula", "More frequent feedings", "No change in feedings"],
+                    correct: 2,
+                    rationale: "Infants who are breastfed tend to be hungry every 2 to 3 hours. They should be fed frequently."
+                },
+                {
+                    question: "What should a nursing intervention to promote parent-infant attachment include?",
+                    options: [
+                        "Encouraging parents to hold the infant frequently unless the infant is fussy",
+                        "Explaining individual differences among infants to the parents",
+                        "Delaying parent-infant interactions until the second period of reactivity",
+                        "Alleviating stress for parents by decreasing their participation in the infant's care"
+                    ],
+                    correct: 1,
+                    rationale: "Nurses can positively influence the attachment of parent and infant by recognizing and explaining individual differences to the parents."
+                },
+                {
+                    question: "A new mother wants to be discharged with her infant as soon as possible. Before discharge, what should the nurse be certain of?",
+                    options: [
+                        "The infant has voided at least once.",
+                        "The infant does not spit up after feeding.",
+                        "Jaundice, if present, appeared before 24 hours.",
+                        "A follow-up appointment with the practitioner is made within 48 hours."
+                    ],
+                    correct: 3,
+                    rationale: "The American Academy of Pediatrics recommends that newborns discharged early receive follow-up care within 48 hours in either a primary practitioner's office or the home."
+                },
+                {
+                    question: "The nurse is teaching new parents about the benefits of breastfeeding their infant. Which statement by the parent should indicate a correct understanding of the teaching?",
+                    options: [
+                        "\"I should breastfeed my baby so that she will grow at a faster rate than a bottle-fed newborn.\"",
+                        "\"One of the advantages of breastfeeding is that the baby will have fewer stools per day.\"",
+                        "\"I should breastfeed my baby because breastfed babies adapt more easily to a regular schedule of feedings.\"",
+                        "\"Some of the advantages of breastfeeding are that breast milk is economical and readily available for my baby.\""
+                    ],
+                    correct: 3,
+                    rationale: "Some advantages of breastfeeding a newborn are that breast milk is more economical, is readily available, and is sanitary."
+                },
+                {
+                    question: "The nurse is caring for a patient who has chosen to breastfeed her infant. Which statement should the nurse include when teaching the mother about breastfeeding problems that may occur?",
+                    options: [
+                        "\"If you experience painful nipples, cleanse your nipples with soap two times per day and keep your nipples covered as much as possible.\"",
+                        "\"If you experience plugged ducts, continue to breastfeed every 2 to 3 hours and alternate feeding positions.\"",
+                        "\"If mastitis occurs, discontinue breastfeeding while taking prescribed antibiotics and apply warm compresses.\"",
+                        "\"If engorgement occurs, use cold compresses before a feeding and wear a well-fitting bra at night.\""
+                    ],
+                    correct: 1,
+                    rationale: "If a woman experiences plugged ducts, the best interventions are to continue breastfeeding every 2 to 3 hours and alternate feeding positions while pointing the infant's chin toward the obstructed area."
+                }
+            ],
+            
+            'multiple-response': [
+                {
+                    question: "The nurse is completing a physical and gestational age assessment on an infant who is 12 hours old. Which components are included in the gestational age assessment? (Select all that apply.)",
+                    options: [
+                        "Arm recoil",
+                        "Popliteal angle",
+                        "Motor performance",
+                        "Primitive reflexes",
+                        "Square window",
+                        "Scarf sign"
+                    ],
+                    correct: [0, 1, 4, 5],
+                    rationale: "The components of the typical gestational age assessment include posture, square window, arm recoil, popliteal angle, scarf sign, and heel to ear. Motor performance and reflexes are parts of the behaviors in the Brazelton Neonatal Behavioral Assessment Scale."
+                },
+                {
+                    question: "The nurse is teaching parents about the visual ability of their newborn. Which should the nurse include in the teaching session? (Select all that apply.)",
+                    options: [
+                        "Visual acuity is between 20/100 and 20/400.",
+                        "Tear glands do not begin to function until 8 to 12 weeks of age.",
+                        "Infants can momentarily fixate on a bright object that is within 8 inches.",
+                        "The infant demonstrates visual preferences of black-and-white contrasting patterns.",
+                        "The infant prefers bright colors (red, orange, blue) over medium colors (yellow, green, pink)."
+                    ],
+                    correct: [0, 2, 3],
+                    rationale: "Visual acuity is reported to be between 20/100 and 20/400. The infant has the ability to momentarily fixate on a bright or moving object that is within 20 cm (8 inches) and in the midline of the visual field. The infant demonstrates visual preferences of black-and-white contrasting patterns."
+                },
+                {
+                    question: "Which assessments are included in the Apgar scoring system? (Select all that apply.)",
+                    options: [
+                        "Heart rate",
+                        "Muscle tone",
+                        "Blood pressure",
+                        "Blood glucose",
+                        "Reflex irritability"
+                    ],
+                    correct: [0, 1, 4],
+                    rationale: "The Apgar score is based on observation of heart rate, respiratory effort, muscle tone, reflex irritability, and color. Blood pressure and blood glucose are not part of the Apgar scoring system."
+                },
+                {
+                    question: "The nurse is completing a respiratory assessment on a newborn. What are normal findings of the assessment the nurse should document? (Select all that apply.)",
+                    options: [
+                        "Periodic breathing",
+                        "Respiratory rate of 40 breaths/min",
+                        "Wheezes on auscultation",
+                        "Apnea lasting 25 seconds",
+                        "Slight intercostal retractions"
+                    ],
+                    correct: [0, 1, 4],
+                    rationale: "Periodic breathing is common in full-term newborns and consists of rapid, nonlabored respirations followed by pauses of less than 20 seconds. The newborn's respiratory rate is between 30 and 60 breaths/min. The ribs are flexible, and slight intercostal retractions are normal on inspiration."
+                },
+                {
+                    question: "The nurse is instructing a new mother on safety measures for newborn abduction. Which should the nurse include in the instructions? (Select all that apply.)",
+                    options: [
+                        "Publish the birth announcement in your local newspaper.",
+                        "Don't relinquish the newborn to anyone without identification.",
+                        "Keep your door open if the newborn is in the room while you shower.",
+                        "Use a password system with the staff when the newborn is taken from the room.",
+                        "When you use the restroom, ring for a nurse to stay in the room with your newborn."
+                    ],
+                    correct: [1, 3, 4],
+                    rationale: "Safety measures include not relinquishing the newborn to anyone without identification, using a password system with staff, and asking for a nurse to stay with the newborn when the mother uses the restroom."
+                },
+                {
+                    question: "The nurse is conducting discharge teaching to parents regarding care of the umbilical cord. Which should the nurse include in the instructions? (Select all that apply.)",
+                    options: [
+                        "Cover the umbilical cord with the diaper.",
+                        "The cord will fall off in 5 to 15 days.",
+                        "Clean around the umbilical cord stump with water.",
+                        "Watch for redness and drainage around the umbilical cord stump.",
+                        "A tub bath can be done every other day."
+                    ],
+                    correct: [1, 2, 3],
+                    rationale: "The umbilical cord is cleansed initially with sterile water or a neutral pH cleanser and then subsequently with water. The stump deteriorates through the process of dry gangrene, with an average separation time of 5 to 15 days. The umbilical cord area should be watched for redness or drainage."
+                }
+            ],
+            
+            'matching': [
+                {
+                    question: "Which term describes the loss of heat from the body because of direct contact of the skin with a cooler object?",
+                    options: ["Radiation", "Conduction", "Convection", "Evaporation", "Insulation"],
+                    correct: 1,
+                    rationale: "Conduction involves the loss of heat from the body because of direct contact of the skin with a cooler object. This is an important concept in newborn thermoregulation."
+                },
+                {
+                    question: "Which term describes the loss of heat to a cooler solid object not in direct contact with the newborn?",
+                    options: ["Radiation", "Conduction", "Convection", "Evaporation", "Insulation"],
+                    correct: 0,
+                    rationale: "Radiation is the loss of heat to a cooler solid object not in direct contact with the newborn. The cold air from either the window or the air conditioner will cool the walls and subsequently the body of the newborn."
+                },
+                {
+                    question: "Which term describes heat loss aided by air currents moving across the skin?",
+                    options: ["Radiation", "Conduction", "Convection", "Evaporation", "Insulation"],
+                    correct: 2,
+                    rationale: "Convection is similar to conduction but is the loss of heat aided by air currents moving across the skin surface. This is why drafts should be avoided in newborn care areas."
+                },
+                {
+                    question: "Which term describes the loss of heat through conversion of liquid to vapor, such as when amniotic fluid evaporates from the skin?",
+                    options: ["Radiation", "Conduction", "Convection", "Evaporation", "Insulation"],
+                    correct: 3,
+                    rationale: "Evaporation is the loss of heat through moisture. The newborn should be quickly dried of the amniotic fluid after delivery to prevent this type of heat loss."
+                },
+                {
+                    question: "Which term describes methods used to prevent heat loss, such as using blankets, hats, and warm environments?",
+                    options: ["Radiation", "Conduction", "Convection", "Evaporation", "Insulation"],
+                    correct: 4,
+                    rationale: "Insulation refers to methods used to prevent heat loss, such as using blankets, hats, warm environments, and skin-to-skin contact (kangaroo care)."
+                }
+            ],
+            
+            'calculation': [
+                {
+                    question: "The healthcare provider prescribes vitamin K intramuscular, 1 mg to be given once within 1 hour of birth. The available vial is labeled: Vitamin K 2 mg/1 mL. How many milliliters should the nurse draw up to administer the correct dose?",
+                    options: ["0.2 mL", "0.5 mL", "1.0 mL", "2.0 mL"],
+                    correct: 1,
+                    rationale: "To solve this, use the standard dosage calculation formula: Desired Dose / Dose on Hand × Volume on Hand = Volume to Administer. Calculation: (1 mg / 2 mg) × 1 mL = 0.5 mL. The nurse must administer 0.5 mL to deliver the prescribed 1 mg dose from a concentration of 2 mg/mL."
+                }
+            ],
+            
+            'all': []
+        };
+
+        // Combine all questions for the 'all' section
+        sections['all'] = [
+            ...sections['multiple-choice'].map(q => ({...q, section: 'multiple-choice'})),
+            ...sections['multiple-response'].map(q => ({...q, section: 'multiple-response'})),
+            ...sections['matching'].map(q => ({...q, section: 'matching', isMatching: true})),
+            ...sections['calculation'].map(q => ({...q, section: 'calculation'}))
+        ];
+
+        let currentSection = 'multiple-choice';
+        let currentQuestion = 0;
+        let selectedOption = null;
+        let selectedOptions = [];
+        let isSubmitted = false;
+        let answers = {
+            'multiple-choice': Array(sections['multiple-choice'].length).fill(null),
+            'multiple-response': Array(sections['multiple-response'].length).fill({selected: [], submitted: false}),
+            'matching': Array(sections['matching'].length).fill(null),
+            'calculation': Array(sections['calculation'].length).fill(null),
+            'all': Array(sections['all'].length).fill(null)
+        };
+
+        function setSection(section) {
+            currentSection = section;
+            currentQuestion = 0;
+            selectedOption = null;
+            selectedOptions = [];
+            isSubmitted = false;
+            
+            document.querySelectorAll('.section-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            loadQuestion();
+        }
+
+        function isMultipleResponseQuestion() {
+            if (currentSection === 'all') {
+                const questionData = getCurrentQuestionData();
+                return questionData?.section === 'multiple-response' || Array.isArray(questionData?.correct);
+            }
+            return currentSection === 'multiple-response';
+        }
+
+        function isMatchingSection() {
+            if (currentSection === 'all') {
+                const questionData = getCurrentQuestionData();
+                return questionData?.isMatching || questionData?.section === 'matching';
+            }
+            return currentSection === 'matching';
+        }
+
+        function getCurrentQuestionData() {
+            if (currentSection === 'all') {
+                return sections['all'][currentQuestion] || null;
+            } else {
+                return sections[currentSection][currentQuestion];
+            }
+        }
+
+        function loadQuestion() {
+            const questionData = getCurrentQuestionData();
+            
+            if (!questionData) return;
+            
+            const isMatching = isMatchingSection();
+            const isMultipleResponse = isMultipleResponseQuestion();
+            
+            // Update UI elements visibility
+            document.getElementById('matchingContainer').style.display = isMatching ? 'flex' : 'none';
+            document.getElementById('options').style.display = isMatching ? 'none' : 'flex';
+            document.getElementById('multipleSelectIndicator').style.display = isMultipleResponse ? 'block' : 'none';
+            document.getElementById('multipleSelectInstructions').style.display = isMultipleResponse ? 'block' : 'none';
+            document.getElementById('cancelBtn').classList.remove('show');
+            document.getElementById('submitBtn').style.display = isMultipleResponse ? 'flex' : 'none';
+            document.getElementById('questionNumber').textContent = currentQuestion + 1;
+            
+            let totalQuestions = getTotalQuestions();
+            
+            const progress = ((currentQuestion + 1) / totalQuestions) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+            document.getElementById('counter').textContent = `${currentQuestion + 1}/${totalQuestions}`;
+            
+            if (isMatching) {
+                document.getElementById('matchingQuestion').textContent = questionData.question;
+                loadMatchingOptions(questionData);
+            } else {
+                document.getElementById('question').textContent = questionData.question;
+                loadOptions(questionData);
+            }
+            
+            document.getElementById('feedback').style.display = 'none';
+            document.getElementById('rationale').classList.remove('show');
+            
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+            const isLastQuestion = currentQuestion >= totalQuestions - 1;
+            document.getElementById('nextBtn').textContent = isLastQuestion ? 'Finish ➡️' : 'Next ➡️';
+            document.getElementById('nextBtn').disabled = true;
+            
+            // Load saved answer state
+            const storedAnswer = answers[currentSection][currentQuestion];
+            if (storedAnswer !== null && storedAnswer !== undefined) {
+                if (isMultipleResponse) {
+                    selectedOptions = storedAnswer.selected || [];
+                    isSubmitted = storedAnswer.submitted || false;
+                    
+                    if (isSubmitted) {
+                        showFeedbackForMultipleResponse(questionData);
+                        document.getElementById('nextBtn').disabled = false;
+                        document.getElementById('submitBtn').disabled = true;
+                    } else {
+                        highlightSelectedOptionsForMultipleResponse();
+                        document.getElementById('submitBtn').disabled = selectedOptions.length === 0;
+                        document.getElementById('nextBtn').disabled = false;
+                        if (selectedOptions.length > 0) {
+                            document.getElementById('cancelBtn').classList.add('show');
+                        }
+                    }
+                } else if (isMatching) {
+                    selectedOption = storedAnswer;
+                    highlightMatchingOption(storedAnswer, questionData);
+                    showFeedback(storedAnswer, questionData);
+                    document.getElementById('nextBtn').disabled = false;
+                    document.getElementById('cancelBtn').classList.add('show');
+                } else {
+                    selectedOption = storedAnswer;
+                    highlightSelectedOption(storedAnswer, questionData);
+                    showFeedback(storedAnswer, questionData);
+                    document.getElementById('nextBtn').disabled = false;
+                    document.getElementById('cancelBtn').classList.add('show');
+                }
+            } else {
+                selectedOption = null;
+                selectedOptions = [];
+                isSubmitted = false;
+                if (isMultipleResponse) {
+                    document.getElementById('submitBtn').disabled = true;
+                }
+            }
+        }
+
+        function loadMatchingOptions(questionData) {
+            const matchingOptions = document.getElementById('matchingOptions');
+            matchingOptions.innerHTML = '';
+            
+            if (questionData.options) {
+                questionData.options.forEach((option, index) => {
+                    const optionDiv = document.createElement('div');
+                    optionDiv.className = 'matching-option';
+                    optionDiv.textContent = `${String.fromCharCode(65 + index)}) ${option}`;
+                    optionDiv.onclick = () => selectMatchingOption(index, questionData);
+                    matchingOptions.appendChild(optionDiv);
+                });
+                
+                const storedAnswer = answers[currentSection][currentQuestion];
+                if (storedAnswer !== null && storedAnswer !== undefined) {
+                    highlightMatchingOption(storedAnswer, questionData);
+                }
+            }
+        }
+
+        function loadOptions(questionData) {
+            const optionsContainer = document.getElementById('options');
+            optionsContainer.innerHTML = '';
+            
+            if (questionData.options && questionData.options.length > 0) {
+                questionData.options.forEach((option, index) => {
+                    const optionElement = document.createElement('div');
+                    optionElement.className = 'option';
+                    optionElement.innerHTML = `
+                        <div class="option-letter">${String.fromCharCode(65 + index)}</div>
+                        <div class="option-text">${option}</div>
+                    `;
+                    optionElement.onclick = () => selectOption(index, questionData);
+                    optionsContainer.appendChild(optionElement);
+                });
+            } else {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                optionElement.innerHTML = `
+                    <div class="option-letter">A</div>
+                    <div class="option-text">No options available for this question</div>
+                `;
+                optionsContainer.appendChild(optionElement);
+            }
+        }
+
+        function selectOption(index, questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            
+            if (isMultipleResponseQuestion()) {
+                handleMultipleResponseSelect(index, questionData);
+            } else {
+                handleSingleSelect(index, questionData);
+            }
+        }
+
+        function handleSingleSelect(index, questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            
+            answers[currentSection][currentQuestion] = index;
+            selectedOption = index;
+            
+            highlightSelectedOption(index, questionData);
+            showFeedback(index, questionData);
+            document.getElementById('nextBtn').disabled = false;
+            document.getElementById('cancelBtn').classList.add('show');
+        }
+
+        function handleMultipleResponseSelect(index, questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            if (isSubmitted) return;
+            
+            const optionIndex = selectedOptions.indexOf(index);
+            if (optionIndex === -1) {
+                selectedOptions.push(index);
+            } else {
+                selectedOptions.splice(optionIndex, 1);
+            }
+            
+            const options = document.querySelectorAll('.option');
+            options.forEach((option, i) => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+                if (selectedOptions.includes(i)) {
+                    option.classList.add('selected');
+                }
+            });
+            
+            if (!answers[currentSection][currentQuestion]) {
+                answers[currentSection][currentQuestion] = {selected: [], submitted: false};
+            }
+            answers[currentSection][currentQuestion].selected = selectedOptions;
+            answers[currentSection][currentQuestion].submitted = false;
+            
+            document.getElementById('submitBtn').disabled = selectedOptions.length === 0;
+            document.getElementById('nextBtn').disabled = false;
+            document.getElementById('cancelBtn').classList.toggle('show', selectedOptions.length > 0);
+        }
+
+        function selectMatchingOption(index, questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            
+            answers[currentSection][currentQuestion] = index;
+            selectedOption = index;
+            
+            document.querySelectorAll('.matching-option').forEach(option => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+            });
+            
+            const selectedOptionElement = document.querySelectorAll('.matching-option')[index];
+            selectedOptionElement.classList.add('selected');
+            
+            if (index === questionData.correct) {
+                selectedOptionElement.classList.add('correct');
+            } else {
+                selectedOptionElement.classList.add('incorrect');
+                document.querySelectorAll('.matching-option')[questionData.correct].classList.add('correct');
+            }
+            
+            showFeedback(index, questionData);
+            document.getElementById('nextBtn').disabled = false;
+            document.getElementById('cancelBtn').classList.add('show');
+        }
+
+        function highlightMatchingOption(index, questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            
+            const options = document.querySelectorAll('.matching-option');
+            
+            options.forEach((option, i) => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+                if (i === index) {
+                    option.classList.add('selected');
+                    if (i === questionData.correct) {
+                        option.classList.add('correct');
+                    } else {
+                        option.classList.add('incorrect');
+                        options[questionData.correct].classList.add('correct');
+                    }
+                }
+            });
+        }
+
+        function highlightSelectedOption(index, questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            
+            const options = document.querySelectorAll('.option');
+            
+            options.forEach((option, i) => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+                
+                if (i === index) {
+                    if (i === questionData.correct) {
+                        option.classList.add('correct');
+                    } else {
+                        option.classList.add('incorrect');
+                        if (questionData.correct !== undefined) {
+                            options[questionData.correct].classList.add('correct');
+                        }
+                    }
+                }
+            });
+        }
+
+        function highlightSelectedOptionsForMultipleResponse() {
+            const options = document.querySelectorAll('.option');
+            
+            options.forEach((option, i) => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+                if (selectedOptions.includes(i)) {
+                    option.classList.add('selected');
+                }
+            });
+        }
+
+        function submitAnswer() {
+            if (selectedOptions.length === 0) return;
+            
+            isSubmitted = true;
+            
+            if (!answers[currentSection][currentQuestion]) {
+                answers[currentSection][currentQuestion] = {selected: [], submitted: false};
+            }
+            answers[currentSection][currentQuestion].submitted = true;
+            
+            const questionData = getCurrentQuestionData();
+            showFeedbackForMultipleResponse(questionData);
+            document.getElementById('nextBtn').disabled = false;
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('cancelBtn').classList.remove('show');
+        }
+
+        function showFeedback(index, questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            
+            const feedback = document.getElementById('feedback');
+            const feedbackIcon = document.getElementById('feedbackIcon');
+            const feedbackText = document.getElementById('feedbackText');
+            const rationale = document.getElementById('rationale');
+            const rationaleText = document.getElementById('rationaleText');
+            
+            if (index === questionData.correct) {
+                feedback.className = 'feedback correct';
+                feedbackIcon.textContent = '✅';
+                feedbackText.textContent = 'Correct! Well done.';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedbackIcon.textContent = '❌';
+                const correctLetter = String.fromCharCode(65 + questionData.correct);
+                feedbackText.textContent = `Incorrect. Correct: ${correctLetter}`;
+            }
+            
+            feedback.style.display = 'flex';
+            rationaleText.textContent = questionData.rationale;
+            rationale.classList.add('show');
+        }
+
+        function showFeedbackForMultipleResponse(questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            
+            const feedback = document.getElementById('feedback');
+            const feedbackIcon = document.getElementById('feedbackIcon');
+            const feedbackText = document.getElementById('feedbackText');
+            const rationale = document.getElementById('rationale');
+            const rationaleText = document.getElementById('rationaleText');
+            
+            const allCorrectSelected = questionData.correct.every(c => selectedOptions.includes(c));
+            const noIncorrectSelected = selectedOptions.every(s => questionData.correct.includes(s));
+            
+            const options = document.querySelectorAll('.option');
+            options.forEach((option, i) => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+                if (questionData.correct.includes(i)) {
+                    option.classList.add('correct');
+                }
+                if (selectedOptions.includes(i) && !questionData.correct.includes(i)) {
+                    option.classList.add('incorrect');
+                }
+            });
+            
+            if (allCorrectSelected && noIncorrectSelected) {
+                feedback.className = 'feedback correct';
+                feedbackIcon.textContent = '✅';
+                feedbackText.textContent = 'Perfect! All correct selected.';
+            } else if (allCorrectSelected && !noIncorrectSelected) {
+                feedback.className = 'feedback incorrect';
+                feedbackIcon.textContent = '⚠️';
+                feedbackText.textContent = 'Almost! All correct + some incorrect.';
+            } else if (!allCorrectSelected && noIncorrectSelected) {
+                feedback.className = 'feedback incorrect';
+                feedbackIcon.textContent = '⚠️';
+                feedbackText.textContent = 'Partially correct! Some correct, missed others.';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedbackIcon.textContent = '❌';
+                feedbackText.textContent = 'Incorrect. Missed correct & selected incorrect.';
+            }
+            
+            feedback.style.display = 'flex';
+            rationaleText.textContent = questionData.rationale;
+            rationale.classList.add('show');
+        }
+
+        function cancelSelection() {
+            const questionData = getCurrentQuestionData();
+            
+            if (isMultipleResponseQuestion()) {
+                selectedOptions = [];
+                isSubmitted = false;
+                
+                const options = document.querySelectorAll('.option');
+                options.forEach(option => {
+                    option.classList.remove('selected', 'correct', 'incorrect');
+                });
+                
+                if (answers[currentSection][currentQuestion]) {
+                    answers[currentSection][currentQuestion] = {selected: [], submitted: false};
+                }
+                
+                document.getElementById('nextBtn').disabled = true;
+                document.getElementById('submitBtn').disabled = true;
+                document.getElementById('feedback').style.display = 'none';
+                document.getElementById('rationale').classList.remove('show');
+                document.getElementById('cancelBtn').classList.remove('show');
+            } else if (isMatchingSection()) {
+                answers[currentSection][currentQuestion] = null;
+                selectedOption = null;
+                
+                document.querySelectorAll('.matching-option').forEach(option => {
+                    option.classList.remove('selected', 'correct', 'incorrect');
+                });
+                
+                document.getElementById('feedback').style.display = 'none';
+                document.getElementById('rationale').classList.remove('show');
+                document.getElementById('nextBtn').disabled = true;
+                document.getElementById('cancelBtn').classList.remove('show');
+            } else {
+                answers[currentSection][currentQuestion] = null;
+                selectedOption = null;
+                
+                const options = document.querySelectorAll('.option');
+                options.forEach(option => {
+                    option.classList.remove('selected', 'correct', 'incorrect');
+                });
+                
+                document.getElementById('feedback').style.display = 'none';
+                document.getElementById('rationale').classList.remove('show');
+                document.getElementById('nextBtn').disabled = true;
+                document.getElementById('cancelBtn').classList.remove('show');
+            }
+        }
+
+        function nextCard() {
+            const totalQuestions = getTotalQuestions();
+            
+            if (currentQuestion < totalQuestions - 1) {
+                currentQuestion++;
+                selectedOption = null;
+                selectedOptions = [];
+                isSubmitted = false;
+                loadQuestion();
+            } else {
+                let correctCount = 0;
+                let totalAnswered = 0;
+                
+                Object.keys(answers).forEach(section => {
+                    answers[section].forEach((answer, index) => {
+                        if (answer !== null && answer !== undefined) {
+                            totalAnswered++;
+                            const questionData = getQuestionData(section, index);
+                            
+                            if (Array.isArray(questionData?.correct)) {
+                                if (answer.submitted && Array.isArray(answer.selected)) {
+                                    const allCorrect = questionData.correct.every(c => answer.selected.includes(c));
+                                    const noIncorrect = answer.selected.every(s => questionData.correct.includes(s));
+                                    if (allCorrect && noIncorrect) correctCount++;
+                                }
+                            } else if (questionData?.isMatching || questionData?.section === 'matching') {
+                                if (answer === questionData.correct) correctCount++;
+                            } else {
+                                if (answer === questionData?.correct) correctCount++;
+                            }
+                        }
+                    });
+                });
+                
+                alert(`Quiz completed!\n\nAnswered: ${totalAnswered}\nCorrect: ${correctCount}\n\nClick OK to restart.`);
+                
+                currentSection = 'multiple-choice';
+                currentQuestion = 0;
+                selectedOption = null;
+                selectedOptions = [];
+                isSubmitted = false;
+                answers = {
+                    'multiple-choice': Array(sections['multiple-choice'].length).fill(null),
+                    'multiple-response': Array(sections['multiple-response'].length).fill({selected: [], submitted: false}),
+                    'matching': Array(sections['matching'].length).fill(null),
+                    'calculation': Array(sections['calculation'].length).fill(null),
+                    'all': Array(sections['all'].length).fill(null)
+                };
+                
+                setSection('multiple-choice');
+            }
+        }
+
+        function previousCard() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                const storedAnswer = answers[currentSection][currentQuestion];
+                
+                if (isMultipleResponseQuestion()) {
+                    selectedOptions = storedAnswer?.selected || [];
+                    isSubmitted = storedAnswer?.submitted || false;
+                } else {
+                    selectedOption = storedAnswer;
+                }
+                
+                loadQuestion();
+            }
+        }
+
+        function getTotalQuestions() {
+            if (currentSection === 'all') {
+                return sections['all'].length;
+            } else {
+                return sections[currentSection].length;
+            }
+        }
+
+        function getQuestionData(section, index) {
+            if (section === 'all') {
+                return sections['all'][index];
+            } else {
+                return sections[section][index];
+            }
+        }
+
+        // Initialize
+        setSection('multiple-choice');
+        
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(event) {
+            if (event.key >= '1' && event.key <= '5') {
+                const index = parseInt(event.key) - 1;
+                const questionData = getCurrentQuestionData();
+                if (!isMatchingSection()) {
+                    selectOption(index, questionData);
+                }
+            } else if (event.key >= 'a' && event.key <= 'e') {
+                const index = event.key.charCodeAt(0) - 97;
+                const questionData = getCurrentQuestionData();
+                if (!isMatchingSection()) {
+                    selectOption(index, questionData);
+                }
+            } else if (event.key === 'Enter' && isMultipleResponseQuestion()) {
+                if (selectedOptions.length > 0 && !isSubmitted) {
+                    submitAnswer();
+                }
+            } else if (event.key === 'ArrowLeft') {
+                if (!document.getElementById('prevBtn').disabled) {
+                    previousCard();
+                }
+            } else if (event.key === 'ArrowRight') {
+                if (!document.getElementById('nextBtn').disabled) {
+                    nextCard();
+                }
+            } else if (event.key === ' ' || event.key === 'Spacebar') {
+                if (!document.getElementById('nextBtn').disabled && !isMultipleResponseQuestion()) {
+                    nextCard();
+                }
+            } else if (event.key === 'Escape') {
+                cancelSelection();
+            }
+        });
+    </script>
+</body>
+</html>
